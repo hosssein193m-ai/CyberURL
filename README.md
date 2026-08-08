@@ -3,6 +3,8 @@
 **Advanced URL Handling & Security Library**
 
 [![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)](https://python.org)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/status-stable-brightgreen.svg)]()
 
 > **CyberURL** is a comprehensive Python library for parsing, manipulating, validating, and securing URLs with advanced HTTP request capabilities, cookie management, and threat intelligence features.
 
@@ -70,7 +72,7 @@ pip install cyberurl
 
 ### From source
 ```bash
-git clone https://github.com/yourusername/cyberurl.git
+git clone https://github.com/hosssein193m-ai/CyberURL.git
 cd cyberurl
 pip install -e .
 ```
