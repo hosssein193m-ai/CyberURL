@@ -7,7 +7,6 @@ including automatic retries, rate limit detection, link validation, and session 
 
 from .URL import URL
 from .errors import *
-from .Cookie import Cookie
 import logging
 import datetime
 import json
@@ -823,7 +822,7 @@ class Request:
 
     def session_manager(self, 
                        headers: Optional[Dict] = None, 
-                       cookies: Cookie = None) -> Generator[requests.Session, None, None]:
+                       cookies: Optional[Dict] = None) -> Generator[requests.Session, None, None]:
         """
         Context manager for requests Session with custom headers and cookies.
         
@@ -855,9 +854,8 @@ class Request:
                 session.headers.update(headers)
             
             if cookies:
-                if isinstance(cookies, Cookie):
-                    cookies = Cookie(cookies)
-                cookies.set_cookies(session)
+                for key, value in cookies.items():
+                    session.cookies.set(key, value)
             
             logger.debug(f"Session created with headers: {list(session.headers.keys())}")
             

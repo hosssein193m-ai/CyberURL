@@ -18,7 +18,10 @@ Usage:
 from urllib.parse import urlparse
 from typing import Any, Dict, List, Optional
 from .constants import SECURE_PROTOCOLS, CONDITIONAL_PROTOCOLS, DANGEROUS_PROTOCOLS
-from .URL import URL
+try:
+    from .URL import URL
+except ImportError:
+    pass
 import re
 import datetime
 import hashlib

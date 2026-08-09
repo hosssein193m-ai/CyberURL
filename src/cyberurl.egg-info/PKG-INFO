@@ -2,56 +2,37 @@ Metadata-Version: 2.4
 Name: cyberurl
 Version: 1.0.0
 Summary: CyberURL is a Python library for advanced URL handling with built-in security intelligence. It combines URL parsing, manipulation, validation, and threat detection (phishing, suspicious domains, risk scoring). Features include HTTP client with automatic retries, RFC-compliant cookie management, and support for 80+ protocols.
-Author-email: None <none@example.com>
-License-Expression: MIT
+License: MIT
 Project-URL: Homepage, https://github.com/yourusername/cyberurl
 Project-URL: Documentation, https://cyberurl.readthedocs.io
 Project-URL: Repository, https://github.com/yourusername/cyberurl
 Project-URL: Issues, https://github.com/yourusername/cyberurl/issues
 Project-URL: Changelog, https://github.com/yourusername/cyberurl/releases
-Keywords: url,http,security,parser,phishing,cookie,request,validation,scanner,threat-detection,cybersecurity,web-scraping,api-client,url-manipulation,domain-analysis,tld,subdomain,risk-assessment,ssl,tls
+Keywords: url,http,security,parser,phishing,cookie,request,validation,scanner
 Classifier: Development Status :: 5 - Production/Stable
 Classifier: Intended Audience :: Developers
-Classifier: Intended Audience :: Information Technology
-Classifier: Intended Audience :: System Administrators
-Classifier: Intended Audience :: Security Researchers
-Classifier: Topic :: Internet :: WWW/HTTP
-Classifier: Topic :: Internet :: WWW/HTTP :: HTTP Clients
-Classifier: Topic :: Internet :: WWW/HTTP :: Indexing/Search
-Classifier: Topic :: Security
-Classifier: Topic :: Security :: Cryptography
-Classifier: Topic :: Software Development
-Classifier: Topic :: Software Development :: Libraries
-Classifier: Topic :: Software Development :: Libraries :: Python Modules
-Classifier: Topic :: System :: Networking :: Monitoring
-Classifier: Topic :: System :: Systems Administration
-Classifier: Topic :: Utilities
-Classifier: Operating System :: OS Independent
-Classifier: Programming Language :: Python
+Classifier: License :: OSI Approved :: MIT License
 Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3 :: Only
 Classifier: Programming Language :: Python :: 3.8
 Classifier: Programming Language :: Python :: 3.9
 Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
-Classifier: Typing :: Typed
+Classifier: Topic :: Internet :: WWW/HTTP
+Classifier: Topic :: Security
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Requires-Python: >=3.8
 Description-Content-Type: text/markdown
 Provides-Extra: dev
-Requires-Dist: pytest>=8.0; extra == "dev"
-Requires-Dist: pytest-cov>=5.0; extra == "dev"
-Requires-Dist: black>=24.0; extra == "dev"
-Requires-Dist: ruff>=0.6; extra == "dev"
-Requires-Dist: mypy>=1.10; extra == "dev"
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0; extra == "dev"
+Requires-Dist: black>=22.0; extra == "dev"
+Requires-Dist: flake8>=6.0; extra == "dev"
+Requires-Dist: mypy>=1.0; extra == "dev"
 Requires-Dist: bandit>=1.7; extra == "dev"
-Provides-Extra: docs
-Requires-Dist: mkdocs>=1.6; extra == "docs"
-Requires-Dist: mkdocs-material>=9.5; extra == "docs"
+Requires-Dist: sphinx>=5.0; extra == "dev"
 Provides-Extra: requests
-Requires-Dist: requests>=2.31.0; extra == "requests"
-Provides-Extra: all
-Requires-Dist: cyberurl[dev,docs,requests]; extra == "all"
+Requires-Dist: requests>=2.25; extra == "requests"
 
 # 🌐 CyberURL
 
@@ -142,7 +123,7 @@ pip install -e .
 
 ### Basic URL Handling
 ```python
-from cyberurl import URL, url
+from cyberurl.URL import URL
 
 # Create a URL object
 u = URL("https://www.example.com/blog/post/1?page=2#comments")
@@ -159,25 +140,9 @@ new_url = u / 'edit' / 'save'
 print(new_url)                 # 'https://example.com/blog/post/1/edit/save'
 ```
 
-### Security Scanning
-```python
-from cyberurl import url, url_scanner
-
-# Quick security check
-u = url("https://example.com")
-result = u.scan_url()
-print(result['OVERALL_RISK']['level'])  # 'LOW'
-print(result['summary']['is_safe'])     # True
-
-# Extended URL with built-in scanning
-u = url("http://suspicious.top/login")
-print(u.is_malicious())                 # True
-print(u.get_risk_factors())             # ['Suspicious domain', 'Phishing keywords']
-```
-
 ### HTTP Requests
 ```python
-from cyberurl import get, get2
+from cyberurl.utile import get, get2
 
 # Simple GET request
 response = get("https://api.github.com/users/octocat")
@@ -223,7 +188,7 @@ print(merged.cookies)                   # {'session': 'abc', 'theme': 'dark', 'l
 The foundational class for all URL operations.
 
 ```python
-from cyberurl import URL
+from cyberurl.URL import URL
 
 u = URL("https://example.com:8080/path/to/file?q=1&sort=asc#section")
 
@@ -252,7 +217,7 @@ print(u.normalize())                    # Lowercase netloc, remove trailing slas
 Advanced security analysis with 14 comprehensive checks.
 
 ```python
-from cyberurl import URLScanner, url
+from cyberurl.Security import URLScanner
 
 # Create scanner
 scanner = URLScanner("https://example.com")
@@ -263,19 +228,13 @@ print(results['PROTOCOLS'])             # Protocol security analysis
 print(results['PHISHING_KEYWORDS'])     # Detected phishing terms
 print(results['IP_ADDRESS'])            # IP address detection
 print(results['OVERALL_RISK'])          # Final risk assessment
-
-# Using the extended url class
-u = url("https://example.com")
-print(u.quick_check())                  # Fast security overview
-print(u.get_security_summary())         # Comprehensive summary
-print(u.is_malicious())                 # Boolean threat assessment
 ```
 
 ### Cookie Manager
 Comprehensive cookie handling with RFC compliance.
 
 ```python
-from cyberurl import Cookie
+from cyberurl.Cookie import Cookie
 
 # Create from various sources
 cookie = Cookie("session=abc; theme=dark")
@@ -303,7 +262,8 @@ loaded = Cookie.from_file("cookies.json")
 Advanced HTTP client with retry logic and session management.
 
 ```python
-from cyberurl import Request, URL
+from cyberurl.request import Request
+from cyberurl.URL import URL
 
 # Create request handler
 req = Request(URL("https://api.example.com"), max_retries=3)
@@ -451,7 +411,8 @@ DANGEROUS_PROTOCOLS = {
 
 ### Custom Retry Configuration
 ```python
-from cyberurl import Request, URL
+from cyberurl.request import Request
+from cyberurl.URL import URL
 
 req = Request(
     URL("https://api.example.com"),
@@ -462,25 +423,11 @@ req = Request(
 response = req.fetch_url(timeout=60)
 ```
 
-### Security Scanning with Custom Rules
-```python
-from cyberurl import url
-
-u = url("https://example.com")
-
-# Full scan with caching
-results = u.full_scan()
-print(results['url_info']['main_domain'])
-
-# Quick check for high-volume processing
-quick = u.quick_check()
-if quick['risk_level'] in ['HIGH', 'CRITICAL']:
-    print(f"Blocking URL: {u.url}")
-```
-
 ### Cookie Session Management
 ```python
-from cyberurl import Cookie, Request, URL
+from cyberurl.Cookie import Cookie
+from cyberurl.request import Request
+from cyberurl.URL import URL
 
 # Load cookies from file
 cookies = Cookie.from_file("session.json")
@@ -497,7 +444,7 @@ with req.session_manager(cookies=cookies) as session:
 
 ### Advanced URL Manipulation
 ```python
-from cyberurl import URL
+from cyberurl.URL import URL
 
 u = URL("https://example.com/api/v1/users/123")
 
@@ -516,7 +463,7 @@ print(u)  # https://example.com/api/users/789/posts/456/comments
 
 ### Batch URL Processing with Security
 ```python
-from cyberurl import url_scanner
+from cyberurl.utile import url_scanner
 from concurrent.futures import ThreadPoolExecutor
 
 urls = [
@@ -547,7 +494,7 @@ for result in results:
 CyberURL provides comprehensive exception classes for all error scenarios:
 
 ```python
-from cyberurl import (
+from cyberurl.error import (
     RedirectError,      # HTTP 3xx redirect errors
     ClientError,        # HTTP 4xx client errors
     ServerError,        # HTTP 5xx server errors
@@ -559,6 +506,7 @@ from cyberurl import (
     RequestError,       # General request errors
     CookieError         # Cookie-related errors
 )
+from cyberurl.utile import get
 
 try:
     response = get("https://api.example.com/data")
@@ -578,6 +526,8 @@ except URLError as e:
 Each exception provides detailed information:
 
 ```python
+from cyberurl.utile import get
+from cyberurl.error import ConnectionError
 try:
     response = get("https://invalid-domain.com")
 except ConnectionError as e:
@@ -593,12 +543,13 @@ except ConnectionError as e:
 
 ### Web Scraping with Security
 ```python
-from cyberurl import url, get
+from cyberurl import URL
+from cyberurl.utile import get
 from bs4 import BeautifulSoup
 
 # Security check before scraping
 target = "https://example.com"
-u = url(target)
+u = URL.URL(target)
 
 if u.is_malicious():
     print(f"🚫 Blocked: {target} is malicious")
@@ -612,13 +563,13 @@ print(soup.title.string)
 
 ### API Client with Rate Limiting
 ```python
-from cyberurl import Request, URL
+from cyberurl import request, URL
 import time
 
 class APIClient:
     def __init__(self, base_url, api_key):
-        self.base = URL(base_url)
-        self.req = Request(self.base)
+        self.base = URL.URL(base_url)
+        self.req = request.Request(self.base)
         self.api_key = api_key
     
     def get(self, endpoint):
@@ -642,7 +593,7 @@ data = client.get("/users")
 
 ### URL Security Monitor
 ```python
-from cyberurl import url_scanner
+from cyberurl.utile import url_scanner
 import json
 from datetime import datetime
 

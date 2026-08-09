@@ -2,7 +2,11 @@ from .URL import URL
 from .request import Request
 from .Cookie import Cookie
 from .Security import URLScanner
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Union
+try:
+    import requests
+except ImportError:
+    pass
 
 def get_url_info(url: str, key: Optional[str] = None) -> Dict[str, Any] | Any:
     """
@@ -139,7 +143,7 @@ def get_url_stats(url: str) -> Dict[str, Any]:
     }
 
 
-def compare_domains(url1: str, url2: str) -> Dict[str, Any]:
+def compare_domains(url1: URL, url2: URL) -> Dict[str, Any]:
     """
     Compare two URLs and return comprehensive domain information.
     
@@ -261,7 +265,7 @@ def compare_domains(url1: str, url2: str) -> Dict[str, Any]:
     return result
 
 
-def get(url: str, *args, **kwargs) -> Request:
+def get(url: str, *args, **kwargs) -> Union[requests.Response, Any]:
     """
     Send a GET request to the specified URL and return the response.
     
@@ -304,7 +308,7 @@ def get(url: str, *args, **kwargs) -> Request:
     return req.fetch_url(*args, **kwargs)
 
 
-def get2(url: str, *args, **kwargs) -> Request:
+def get2(url: str, *args, **kwargs) ->  Union[requests.Response, Any]:
     """
     Send a customizable HTTP request to the specified URL.
     
@@ -326,7 +330,7 @@ def get2(url: str, *args, **kwargs) -> Request:
             - allow_redirects (bool): Whether to follow redirects (default: True)
     
     Returns:
-        Request: The Request object with response data
+         Union[requests.Response, Any]: The Request object with response data
     
     Raises:
         URLError: If the URL is invalid
@@ -417,7 +421,7 @@ def cookie_url(value) -> Cookie:
     return Cookie(value)
 
 
-def url_scanner(url: str) -> dict:
+def url_scanner(url: URL) -> dict:
     """
     Perform a comprehensive security scan on a URL.
     
@@ -480,7 +484,7 @@ def url_scanner(url: str) -> dict:
     return scanner.scan_url()
 
 
-def get_cookies_from_url(url: str) -> dict:
+def get_cookies_from_url(url: URL) -> dict:
     """
     Extract cookies from a URL by making a request.
     

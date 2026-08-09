@@ -30,6 +30,7 @@ Classes:
 from urllib.parse import urlparse, urlunparse, ParseResult
 from urllib.request import Request, urlopen
 import logging
+from .Security import URLScanner
 from .constants import protocols, http_errors, http  ,CONDITIONAL_PROTOCOLS , SECURE_PROTOCOLS
 from .errors import raise_http_error, http_error
 
@@ -37,7 +38,7 @@ from .errors import raise_http_error, http_error
 # ============================================================================
 # URL CLASS
 # ============================================================================
-class URL:
+class URL(URLScanner):
     """
     A comprehensive URL handler class for parsing, manipulating, and testing URLs.
     
@@ -70,7 +71,7 @@ class URL:
         if not url or not isinstance(url, str):
             raise_http_error("invalid_url")
         self.url = url
-        
+        super().__init__(url)
         # Parse the URL into components
         self.url_parse = urlparse(url)
         
