@@ -8,62 +8,31 @@ Comprehensive documentation for the CyberURL library - a powerful Python toolkit
 
 - [Installation & Import](#installation--import)
 - [URL Module](#url-module)
-    - [Constructor](#constructor)
-    - [Component Extraction Methods](#component-extraction-methods)
-    - [URL Modification Methods](#url-modification-methods)
-    - [HTTP Request Methods](#http-request-methods)
-    - [Validation Methods](#validation-methods)
-    - [Magic Methods](#magic-methods)
-    - [Serialization](#serialization)
 - [Request Module](#request-module)
-    - [Constructor](#request-constructor)
-    - [Core Request Methods](#core-request-methods)
-    - [Retry Logic](#retry-logic)
-    - [Rate Limit Methods](#rate-limit-methods)
-    - [Session Management](#session-management)
-    - [Response Information](#response-information)
-    - [Status Check Methods](#status-check-methods)
 - [Cookie Module](#cookie-module)
-    - [Constructor](#cookie-constructor)
-    - [Properties](#cookie-properties)
-    - [Access Methods](#cookie-access-methods)
-    - [Conversion Methods](#cookie-conversion-methods)
-    - [Validation Methods](#cookie-validation-methods)
-    - [File I/O Methods](#cookie-file-io-methods)
-    - [Static Methods](#cookie-static-methods)
-    - [Session Integration](#cookie-session-integration)
-    - [Magic Methods](#cookie-magic-methods)
 - [Security Scanner Module](#security-scanner-module)
-    - [Constructor](#scanner-constructor)
-    - [Security Check Methods](#security-check-methods)
-    - [Overall Risk Calculation](#overall-risk-calculation)
-    - [Complete Scan](#complete-scan)
 - [Error Handling Module](#error-handling-module)
-    - [RedirectError](#redirecterror)
-    - [ClientError](#clienterror)
-    - [ServerError](#servererror)
-    - [SSLError](#sslerror)
-    - [ConnectionError](#connectionerror)
-    - [URLError](#urlerror)
-    - [HTTPError](#httperror)
-    - [ContentTooShortError](#contenttooshorterror)
-    - [TimeoutError](#timeouterror)
-    - [RequestError](#requesterror)
-    - [CookieError](#cookieerror)
-    - [Helper Functions](#error-helper-functions)
 - [Constants Module](#constants-module)
-    - [Protocols](#constants-protocols)
-    - [HTTP Status Codes](#constants-http-status-codes)
-    - [MIME Types](#constants-mime-types)
-    - [Character Sets](#constants-character-sets)
-    - [Request Methods & Headers](#constants-request-methods--headers)
-    - [Timeout Defaults](#constants-timeout-defaults)
-- [Helper Functions](#helper-functions-module)
+- [Helper Functions Module](#helper-functions-module)
     - [URL Information & Statistics](#url-information--statistics)
     - [Domain Comparison](#domain-comparison)
     - [HTTP Requests](#helper-http-requests)
+    - [JSON Requests](#json-requests)
+    - [File Download](#file-download)
     - [Cookie Handling](#helper-cookie-handling)
     - [Security Scanning](#helper-security-scanning)
+    - [Batch Operations](#batch-operations)
+    - [Caching](#caching)
+    - [Selenium Tools](#selenium-tools)
+    - [HTML Parsing](#html-parsing)
+    - [URL Utilities](#url-utilities)
+    - [Shortcuts](#shortcuts)
+    - [QR Code](#qr-code)
+    - [Sitemap](#sitemap)
+    - [WHOIS](#whois)
+    - [Encoding](#encoding)
+    - [Screenshot](#screenshot)
+    - [Decorators](#decorators)
 
 ---
 
@@ -94,10 +63,45 @@ from cyberurl.constants import (
     default_timeout, connect_timeout, read_timeout, max_redirects
 )
 
-# Helper functions
+# Helper functions (Full suite)
 from cyberurl.utile import (
-    get_url_info, get_url_stats, compare_domains,
-    get, get2, cookie_url, url_scanner, get_cookies_from_url
+    # Core
+    get, get2, head, get_urls, smart_parse,
+    # URL Info
+    get_url_info, get_url_stats,
+    # Download
+    download_file, save_url, stream_url, download_batch,
+    # Selenium
+    chrome, javascript, javascript_pro, open_page_url,
+    # HTML
+    soup_url, extract_links, get_url_metadata, get_page_links,
+    # Security
+    url_scanner, validate_url_batch, check_ssl_cert, is_url_alive, is_link_alive,
+    # Cache
+    cached_get, clear_cache, get_cache_stats,
+    # Shortcuts
+    create_shortcut, list_shortcuts, get_shortcut, delete_shortcut,
+    # URL Utils
+    compare_domains, compare_urls, calculate_url_similarity, 
+    get_redirect_chain, normalize_url,
+    # Encoding
+    guess_encoding, detect_encoding_from_headers,
+    # QR Code
+    url_to_qrcode, url_to_qrcode_base64,
+    # Sitemap
+    parse_sitemap, parse_sitemap_index,
+    # WHOIS
+    get_domain_age, check_domain_availability,
+    # Cookie
+    cookie_url, get_cookies_from_url, cookies_to_string, parse_cookie_header,
+    # Batch
+    batch_get, batch_head, batch_validate,
+    # Decorators
+    retry_on_failure,
+    # JSON
+    get_json, post_json, put_json, patch_json, delete_json,
+    # Screenshot
+    screenshot_url, screenshot_url_with_selenium
 )
 ```
 
@@ -111,8 +115,6 @@ The `URL` class provides comprehensive URL parsing, component extraction, modifi
 ```python
 from cyberurl.URL import URL
 ```
-
----
 
 ### Constructor
 
@@ -661,8 +663,6 @@ The `Request` class provides advanced HTTP request handling with automatic retri
 from cyberurl.request import Request
 ```
 
----
-
 ### Request Constructor
 
 ```python
@@ -701,8 +701,6 @@ from cyberurl.request import Request
 url = URL("https://api.example.com/data")
 handler = Request(url, max_retries=3, backoff_factor=0.5)
 ```
-
----
 
 ### Core Request Methods
 
@@ -1043,8 +1041,6 @@ The `Cookie` class provides a flexible interface for handling HTTP cookies from 
 ```python
 from cyberurl.cookie import Cookie
 ```
-
----
 
 ### Cookie Constructor
 
@@ -1489,8 +1485,6 @@ The `URLScanner` class provides comprehensive URL security analysis, performing 
 ```python
 from cyberurl.Security import URLScanner
 ```
-
----
 
 ### Scanner Constructor
 
@@ -2150,7 +2144,6 @@ Handles timeout-related errors covering various types.
 | `READ_TIMEOUT` | Read Timeout | Increase read timeout, check server performance |
 | `WRITE_TIMEOUT` | Write Timeout | Increase write timeout or check server capacity |
 | `POOL_TIMEOUT` | Pool Timeout | Increase pool size or timeout |
-| `CONNECT_TIMEOUT` | Connect Timeout | Check network and server availability |
 
 **Sample Output:**
 ```
@@ -2707,10 +2700,126 @@ response = get2(
 
 ---
 
-### Helper: Cookie Handling
+### JSON Requests
+
+#### `get_json(url: URL, *args, **kwargs) -> dict`
+Sends GET request and automatically parses JSON response.
+
+**Returns:** `dict` - Parsed JSON data
+
+#### `post_json(url: URL, data: dict, *args, **kwargs) -> dict`
+Sends POST request with JSON data and returns parsed response.
+
+**Returns:** `dict` - Parsed JSON data
+
+#### `put_json(url: URL, data: dict, *args, **kwargs) -> dict`
+Sends PUT request with JSON data and returns parsed response.
+
+**Returns:** `dict` - Parsed JSON data
+
+#### `patch_json(url: URL, data: dict, *args, **kwargs) -> dict`
+Sends PATCH request with JSON data and returns parsed response.
+
+**Returns:** `dict` - Parsed JSON data
+
+#### `delete_json(url: URL, *args, **kwargs) -> dict`
+Sends DELETE request and returns parsed JSON response.
+
+**Returns:** `dict` - Parsed JSON data
+
+**Examples:**
+```python
+from cyberurl.utile import get_json, post_json, put_json, delete_json
+
+# GET JSON
+data = get_json("https://api.github.com/users/octocat")
+print(data["login"])  # 'octocat'
+
+# POST JSON
+result = post_json(
+    "https://httpbin.org/post",
+    {"name": "John", "email": "john@example.com"}
+)
+print(result["json"]["name"])  # 'John'
+
+# PUT JSON
+updated = put_json(
+    "https://httpbin.org/put",
+    {"status": "active"}
+)
+
+# DELETE JSON
+response = delete_json("https://httpbin.org/delete")
+```
+
+---
+
+### File Download
+
+#### `download_file(url: URL, filename: str = None, chunk_size: int = 8192, progress: bool = False, **kwargs) -> str`
+Downloads a file with progress bar support.
+
+**Parameters:**
+- `url`: File URL
+- `filename`: Save as (default: from URL)
+- `chunk_size`: Download chunk size
+- `progress`: Show progress bar (requires tqdm)
+
+**Returns:** `str` - Saved file path
+
+#### `save_url(url: URL, name_file: str, size: int = 8192) -> bool`
+Downloads a file using streaming.
+
+**Parameters:**
+- `url`: File URL
+- `name_file`: Destination filename
+- `size`: Chunk size in bytes
+
+**Returns:** `bool` - True if download succeeded
+
+#### `stream_url(url: URL, callback: callable, chunk_size: int = 8192, **kwargs)`
+Streams URL content and processes each chunk with a callback.
+
+#### `download_batch(urls: List[str], dest_dir: str = ".", max_workers: int = 3, **kwargs) -> List[str]`
+Downloads multiple files in parallel.
+
+**Parameters:**
+- `urls`: List of URLs
+- `dest_dir`: Destination directory
+- `max_workers`: Maximum concurrent downloads
+
+**Returns:** `List[str]` - List of downloaded file paths
+
+**Examples:**
+```python
+from cyberurl.utile import download_file, download_batch, stream_url
+
+# Download with progress bar
+filepath = download_file(
+    "https://example.com/file.zip",
+    progress=True
+)
+
+# Download multiple files
+files = download_batch(
+    ["https://example.com/file1.zip", "https://example.com/file2.zip"],
+    dest_dir="./downloads",
+    max_workers=3
+)
+
+# Stream and process
+def save_chunk(chunk):
+    with open("output.mp4", "ab") as f:
+        f.write(chunk)
+
+stream_url("https://example.com/video.mp4", save_chunk)
+```
+
+---
+
+### Cookie Handling
 
 #### `cookie_url(value) -> Cookie`
-
 Creates a Cookie object from various input types.
 
 **Parameters:**
@@ -2721,7 +2830,6 @@ Creates a Cookie object from various input types.
 **Raises:** `TypeError` - If input type is not supported
 
 #### `get_cookies_from_url(url: str) -> dict`
-
 Extracts cookies from a URL by making a request.
 
 **Parameters:**
@@ -2729,9 +2837,15 @@ Extracts cookies from a URL by making a request.
 
 **Returns:** `dict` - Dictionary of cookies
 
+#### `cookies_to_string(cookies: dict) -> str`
+Converts cookie dictionary to string format.
+
+#### `parse_cookie_header(header: str) -> dict`
+Parses Set-Cookie header string.
+
 **Examples:**
 ```python
-from cyberurl.utile import cookie_url, get_cookies_from_url
+from cyberurl.utile import cookie_url, get_cookies_from_url, cookies_to_string
 
 # From URL
 cookies = cookie_url("https://example.com")
@@ -2749,11 +2863,15 @@ print(cookies.to_string())         # 'session=abc123; theme=dark'
 # Get cookies as dictionary
 cookie_dict = get_cookies_from_url("https://httpbin.org/cookies")
 print(cookie_dict)  # {'session': 'abc123', ...}
+
+# Convert to string
+cookie_str = cookies_to_string({"session": "abc", "theme": "dark"})
+print(cookie_str)  # 'session=abc; theme=dark'
 ```
 
 ---
 
-### Helper: Security Scanning
+### Security Scanning
 
 #### `url_scanner(url: str) -> dict`
 
@@ -2772,32 +2890,505 @@ Performs a comprehensive security scan on a URL.
 | HIGH | 50-69 | 🟠 ORANGE - Caution |
 | CRITICAL | ≥70 | 🔴 RED - Dangerous |
 
+#### `validate_url_batch(urls: List[str], check_security: bool = False) -> Dict[str, Dict]`
+Validates multiple URLs at once.
+
+**Parameters:**
+- `urls`: List of URLs to validate
+- `check_security`: Also perform security scan
+
+**Returns:** `Dict[str, Dict]` - Validation results for each URL
+
+#### `check_ssl_cert(url: URL) -> Dict[str, Any]`
+Checks SSL certificate details of a URL.
+
+**Returns:** `Dict` with `valid`, `issuer`, `subject`, `expiry`, `san`
+
+#### `is_url_alive(url: URL, timeout: int = 5) -> bool`
+Checks if a URL is alive (returns 2xx or 3xx status).
+
+**Returns:** `bool` - True if URL is reachable
+
+#### `is_link_alive(link: str, timeout: int = 5) -> bool`
+Checks if a link is alive.
+
+**Returns:** `bool` - True if link returns 200
+
 **Examples:**
 ```python
-from cyberurl.utile import url_scanner
+from cyberurl.utile import url_scanner, validate_url_batch, is_url_alive
 
-# Safe URL
-result = url_scanner("https://github.com")
-print(f"Risk Level: {result['OVERALL_RISK']['level']}")    # 'LOW'
-print(f"Risk Score: {result['OVERALL_RISK']['score']}")    # e.g., 5
-print(f"Is Safe: {result['summary']['is_safe']}")          # True
+# Scan a URL
+result = url_scanner("http://phishing.top/login")
+print(f"Risk Level: {result['OVERALL_RISK']['level']}")  # HIGH
 
-# Suspicious URL
-result = url_scanner("http://free-money.xyz/secure-login?redirect=evil.com")
-print(f"\nSuspicious URL Analysis:")
-print(f"Risk Level: {result['OVERALL_RISK']['level']}")    # 'HIGH'
-print(f"Phishing Keywords: {result['PHISHING_KEYWORDS']['found_keywords']}")
-print(f"Suspicious TLDs: {result['DOMAIN_EXTENSIONS']['suspicious_found']}")
-print(f"Dangerous Params: {result['QUERY_PARAMS']['dangerous_params']}")
+# Validate multiple URLs
+results = validate_url_batch(
+    ["https://google.com", "http://phishing.top", "https://github.com"],
+    check_security=True
+)
+for url, info in results.items():
+    print(f"{url}: {info.get('risk_level', 'N/A')}")
 
-# IP-based URL
-result = url_scanner("http://192.168.1.1/admin")
-print(f"Has IP: {result['IP_ADDRESS']['has_ip']}")         # True
-print(f"Private IPs: {result['IP_ADDRESS']['private_ips']}") # ['192.168.1.1']
+# Check if URL is alive
+alive = is_url_alive("https://google.com")  # True
+```
 
-# Detailed risk breakdown
-for detail in result['OVERALL_RISK']['details']:
-    print(f"  - {detail['factor']}: Score {detail['score']} ({detail['status']})")
+---
+
+### Batch Operations
+
+#### `batch_get(urls: List[str], max_workers: int = 5, return_errors: bool = False, **kwargs) -> Dict[str, Any]`
+Sends multiple GET requests in parallel.
+
+**Parameters:**
+- `urls`: List of URLs
+- `max_workers`: Maximum concurrent requests
+- `return_errors`: Include errors in results
+
+**Returns:** `Dict[str, Any]` - {url: response_or_error}
+
+#### `batch_head(urls: List[str], max_workers: int = 10, **kwargs) -> Dict[str, Any]`
+Sends multiple HEAD requests in parallel.
+
+**Returns:** `Dict[str, Any]` - {url: info}
+
+#### `batch_validate(urls: List[str], max_workers: int = 5) -> Dict[str, bool]`
+Validates multiple URLs in parallel.
+
+**Returns:** `Dict[str, bool]` - {url: is_alive}
+
+**Examples:**
+```python
+from cyberurl.utile import batch_get, batch_head, batch_validate
+
+# Batch GET requests
+responses = batch_get(
+    ["https://api1.com", "https://api2.com", "https://api3.com"],
+    max_workers=3,
+    timeout=10
+)
+for url, response in responses.items():
+    if isinstance(response, str):  # Error
+        print(f"Error: {url} -> {response}")
+    else:
+        print(f"Success: {url} -> {response.status_code}")
+
+# Batch HEAD requests
+statuses = batch_head(["https://example.com/page1", "https://example.com/page2"])
+for url, info in statuses.items():
+    print(f"{url}: {info.get('status')}")
+
+# Batch validate
+alive = batch_validate(["https://google.com", "https://nonexistent.com"])
+```
+
+---
+
+### Caching
+
+#### `cached_get(url: str, ttl: int = 300, cache_dir: str = ".cache", **kwargs)`
+GET request with local file caching.
+
+**Parameters:**
+- `url`: Request URL
+- `ttl`: Cache lifetime in seconds (default: 5 minutes)
+- `cache_dir`: Directory for cache files
+
+**Returns:** Response content (text)
+
+#### `clear_cache(cache_dir: str = ".cache") -> int`
+Clears all cached files.
+
+**Returns:** `int` - Number of files removed
+
+#### `get_cache_stats(cache_dir: str = ".cache") -> Dict[str, Any]`
+Gets cache statistics.
+
+**Returns:** `Dict` with `total_files`, `total_size`, `total_size_mb`, `files`
+
+**Examples:**
+```python
+from cyberurl.utile import cached_get, clear_cache, get_cache_stats
+
+# Get with caching (5 minutes)
+html = cached_get("https://example.com", ttl=300)
+
+# Second call returns cached version
+html_cached = cached_get("https://example.com", ttl=300)
+
+# Clear cache
+removed = clear_cache()  # Returns number of removed files
+
+# Get cache stats
+stats = get_cache_stats()
+print(f"Files: {stats['total_files']}")
+print(f"Size: {stats['total_size_mb']:.2f} MB")
+```
+
+---
+
+### Selenium Tools
+
+#### `chrome(headless: bool = False, service_path: str = None, proxy: Optional[str] = None, user_agent: Optional[str] = None, incognito: bool = False, lang: str = "en-US", disable_images: bool = False, disable: bool = True) -> webdriver.Chrome`
+Configures and launches Chrome browser.
+
+**Returns:** Chrome WebDriver instance
+
+#### `javascript(url: URL) -> BeautifulSoup`
+Fetches HTML with JavaScript rendering (headless Chrome).
+
+**Returns:** BeautifulSoup object
+
+#### `javascript_pro(url: URL, wait_for_load: bool = True, timeout: int = 30, scroll_to_bottom: bool = False, scroll_pause: float = 1.0, wait_for_element: Optional[tuple] = None, custom_scripts: Optional[List[str]] = None, proxy: Optional[str] = None, user_agent: Optional[str] = None, headless: bool = True, viewport_size: tuple = (1920, 1080), save_screenshot: Optional[str] = None, execute_async: bool = False, return_driver: bool = False) -> BeautifulSoup`
+Advanced JavaScript rendering with full control.
+
+**Returns:** BeautifulSoup object or WebDriver (if return_driver=True)
+
+#### `open_page_url(url: URL, options: Options = None) -> webdriver.Chrome`
+Opens a page with Selenium.
+
+**Examples:**
+```python
+from cyberurl.utile import chrome, javascript, javascript_pro
+from selenium.webdriver.common.by import By
+
+# Basic headless Chrome
+driver = chrome(headless=True)
+driver.get("https://example.com")
+print(driver.title)
+driver.quit()
+
+# JavaScript rendering (simple)
+soup = javascript("https://example.com")
+print(soup.find("title").text)
+
+# JavaScript rendering (advanced)
+soup = javascript_pro(
+    "https://example.com",
+    scroll_to_bottom=True,
+    wait_for_element=(By.CSS_SELECTOR, ".content"),
+    headless=True,
+    timeout=30
+)
+```
+
+---
+
+### HTML Parsing
+
+#### `soup_url(url: str, parser: str = "html.parser", **kwargs) -> BeautifulSoup`
+Gets BeautifulSoup from URL.
+
+**Returns:** BeautifulSoup object
+
+#### `extract_links(html: str, base_url: str = None, filter_internal: bool = False) -> List[Dict[str, str]]`
+Extracts all links from HTML content.
+
+**Returns:** List of dicts with `tag`, `attr`, `url`, `absolute_url`, `is_internal`
+
+#### `get_url_metadata(url: URL, **kwargs) -> Dict[str, Any]`
+Extracts metadata from URL.
+
+**Returns:** `Dict` with `title`, `description`, `og_title`, `og_description`, `og_image`, `keywords`, `canonical`
+
+#### `get_page_links(url: URL, filter_pattern: str = None, **kwargs) -> List[str]`
+Gets all links from a page with optional regex filter.
+
+**Returns:** List of URLs
+
+**Examples:**
+```python
+from cyberurl.utile import soup_url, extract_links, get_url_metadata, get_page_links
+
+# Get BeautifulSoup
+soup = soup_url("https://example.com")
+titles = soup.find_all("h2")
+
+# Extract links
+html = "<a href='https://example.com'>Link</a><a href='/page'>Page</a>"
+links = extract_links(html, base_url="https://example.com")
+print(links[0]['absolute_url'])  # 'https://example.com'
+
+# Get metadata
+metadata = get_url_metadata("https://example.com")
+print(metadata['title'])         # Title of the page
+print(metadata['og_description']) # Open Graph description
+
+# Get page links (with filter)
+links = get_page_links(
+    "https://example.com",
+    filter_pattern=r"^/blog/.*"  # Only blog links
+)
+```
+
+---
+
+### URL Utilities
+
+#### `compare_urls(url1: URL, url2: URL, deep: bool = True) -> Dict[str, Any]`
+Comprehensive URL comparison.
+
+**Returns:** `Dict` with `same_protocol`, `same_domain`, `same_path`, `same_query`, `same_fragment`, `identical`, `details`
+
+#### `calculate_url_similarity(url1: URL, url2: URL) -> float`
+Calculates similarity score between two URLs (0-1).
+
+**Returns:** `float` - Similarity score
+
+#### `get_redirect_chain(url: URL, max_redirects: int = 10) -> Dict[str, Any]`
+Follows redirect chain and returns all intermediate URLs.
+
+**Returns:** `Dict` with `chain`, `status_codes`, `final_url`, `redirect_count`
+
+#### `normalize_url(url: str) -> str`
+Normalizes a URL (remove trailing slash, lowercase domain).
+
+**Returns:** `str` - Normalized URL
+
+**Examples:**
+```python
+from cyberurl.utile import compare_urls, calculate_url_similarity, get_redirect_chain, normalize_url
+
+# Compare URLs
+result = compare_urls("https://example.com/api", "https://example.com/api/v1")
+print(result['same_path'])  # False
+print(result['identical'])  # False
+
+# Calculate similarity
+score = calculate_url_similarity(
+    "https://example.com/api",
+    "https://example.com/api/v1"
+)
+print(f"Similarity: {score:.2f}")  # 0.7
+
+# Get redirect chain
+chain = get_redirect_chain("https://bit.ly/2XyZ123")
+print(f"Redirect count: {chain['redirect_count']}")
+print(f"Final URL: {chain['final_url']}")
+
+# Normalize URL
+normalized = normalize_url("HTTPS://EXAMPLE.COM/PATH/")
+print(normalized)  # 'https://example.com/path'
+```
+
+---
+
+### Shortcuts
+
+#### `create_shortcut(url: URL, name: str, save_dir: str = ".shortcuts") -> str`
+Creates a named shortcut for a URL.
+
+**Returns:** `str` - Path to shortcut file
+
+#### `list_shortcuts(save_dir: str = ".shortcuts") -> List[Dict]`
+Lists all saved shortcuts.
+
+**Returns:** `List[Dict]` - List of shortcut data
+
+#### `get_shortcut(name: str, save_dir: str = ".shortcuts") -> Dict`
+Gets a specific shortcut by name.
+
+**Returns:** `Dict` - Shortcut data
+
+#### `delete_shortcut(name: str, save_dir: str = ".shortcuts") -> bool`
+Deletes a shortcut by name.
+
+**Returns:** `bool` - True if deleted
+
+**Examples:**
+```python
+from cyberurl.utile import create_shortcut, list_shortcuts, get_shortcut, delete_shortcut
+
+# Create shortcut
+create_shortcut(URL("https://github.com"), "github")
+
+# List shortcuts
+shortcuts = list_shortcuts()
+for sc in shortcuts:
+    print(f"{sc['name']} → {sc['url']}")
+
+# Get specific shortcut
+github = get_shortcut("github")
+print(github['domain'])  # 'github.com'
+
+# Delete shortcut
+delete_shortcut("github")  # True
+```
+
+---
+
+### QR Code
+
+#### `url_to_qrcode(url: URL, filename: str = "qrcode.png", size: int = 300)`
+Generates QR code for a URL.
+
+**Returns:** `str` - Filename of generated QR code
+
+#### `url_to_qrcode_base64(url: URL, size: int = 300) -> str`
+Generates QR code as base64 string.
+
+**Returns:** `str` - Base64 encoded QR code
+
+**Examples:**
+```python
+from cyberurl.utile import url_to_qrcode, url_to_qrcode_base64
+
+# Generate QR code as file
+filename = url_to_qrcode(URL("https://example.com"), "qrcode.png")
+
+# Generate QR code as base64
+qr_base64 = url_to_qrcode_base64(URL("https://example.com"))
+print(qr_base64[:50])  # 'data:image/png;base64,iVBORw0KG...'
+```
+
+---
+
+### Sitemap
+
+#### `parse_sitemap(sitemap_url: URL, **kwargs) -> List[str]`
+Parses XML sitemap and extracts all URLs.
+
+**Returns:** `List[str]` - List of URLs
+
+#### `parse_sitemap_index(sitemap_url: URL, **kwargs) -> List[str]`
+Parses sitemap index and returns list of sitemap URLs.
+
+**Returns:** `List[str]` - List of sitemap URLs
+
+**Examples:**
+```python
+from cyberurl.utile import parse_sitemap, parse_sitemap_index
+
+# Parse sitemap
+urls = parse_sitemap("https://example.com/sitemap.xml")
+print(f"Found {len(urls)} URLs")
+
+# Parse sitemap index
+sitemaps = parse_sitemap_index("https://example.com/sitemap_index.xml")
+for sitemap in sitemaps:
+    urls = parse_sitemap(sitemap)
+    print(f"Sitemap {sitemap}: {len(urls)} URLs")
+```
+
+---
+
+### WHOIS
+
+#### `get_domain_age(url: URL) -> Dict[str, Any]`
+Estimates domain age using WHOIS.
+
+**Returns:** `Dict` with `domain`, `creation_date`, `expiration_date`, `age_days`, `is_young`, `registrar`, `name_servers`
+
+#### `check_domain_availability(domain: str) -> bool`
+Checks if a domain is available.
+
+**Returns:** `bool` - True if available
+
+**Examples:**
+```python
+from cyberurl.utile import get_domain_age, check_domain_availability
+
+# Get domain age
+info = get_domain_age(URL("https://example.com"))
+print(f"Domain: {info['domain']}")
+print(f"Age: {info['age_days']} days")
+print(f"Is young: {info['is_young']}")  # True if less than 30 days
+
+# Check domain availability
+available = check_domain_availability("example.com")
+if available:
+    print("Domain is available!")
+else:
+    print("Domain is taken")
+```
+
+---
+
+### Encoding
+
+#### `guess_encoding(content: bytes, html: str = None) -> str`
+Guesses character encoding of content.
+
+**Parameters:**
+- `content`: Raw bytes
+- `html`: HTML content (optional, for meta tag detection)
+
+**Returns:** `str` - Detected encoding
+
+#### `detect_encoding_from_headers(headers: dict) -> Optional[str]`
+Extracts encoding from Content-Type header.
+
+**Returns:** `str` or None
+
+**Examples:**
+```python
+from cyberurl.utile import guess_encoding, detect_encoding_from_headers
+
+# Guess encoding from bytes
+content = b"<html><head><meta charset='utf-8'></head><body>Hello</body></html>"
+encoding = guess_encoding(content, html=content.decode('utf-8'))
+print(encoding)  # 'utf-8'
+
+# Detect from headers
+headers = {'content-type': 'text/html; charset=utf-8'}
+encoding = detect_encoding_from_headers(headers)
+print(encoding)  # 'utf-8'
+```
+
+---
+
+### Screenshot
+
+#### `screenshot_url(url: URL, filename: str = "screenshot.png", width: int = 1280, height: int = 720)`
+Takes screenshot of a URL.
+
+**Returns:** `str` - Filename of screenshot
+
+#### `screenshot_url_with_selenium(url: URL, driver=None, filename: str = "screenshot.png")`
+Takes screenshot using existing Selenium driver.
+
+**Returns:** `str` - Filename of screenshot
+
+**Examples:**
+```python
+from cyberurl.utile import screenshot_url, screenshot_url_with_selenium, chrome
+
+# Take screenshot with new driver
+filename = screenshot_url(URL("https://example.com"), "example.png")
+
+# Take screenshot with existing driver
+driver = chrome(headless=True)
+filename = screenshot_url_with_selenium(
+    URL("https://example.com"),
+    driver=driver,
+    filename="example.png"
+)
+driver.quit()
+```
+
+---
+
+### Decorators
+
+#### `retry_on_failure(max_retries: int = 3, backoff: float = 1.0, exceptions: tuple = (Exception,))`
+Decorator for automatic retry on failure.
+
+**Parameters:**
+- `max_retries`: Maximum number of retry attempts
+- `backoff`: Exponential backoff factor
+- `exceptions`: Tuple of exceptions to retry on
+
+**Example:**
+```python
+from cyberurl.utile import retry_on_failure, get
+
+@retry_on_failure(max_retries=3, backoff=0.5)
+def fetch_user():
+    return get("https://unstable-api.com/user")
+
+# Will retry up to 3 times with backoff
+user = fetch_user()
 ```
 
 ---
@@ -2809,7 +3400,7 @@ from cyberurl.URL import URL
 from cyberurl.request import Request
 from cyberurl.cookie import Cookie
 from cyberurl.Security import URLScanner
-from cyberurl.utile import get_url_info, get_url_stats, compare_domains, get, get2, cookie_url, url_scanner
+from cyberurl.utile import *
 
 # 1. Create and analyze a URL
 url = URL("https://api.example.com/v1/users?page=1&limit=50")
@@ -2891,4 +3482,63 @@ with Request(URL("https://api.example.com")) as req:
 url = URL("https://api.example.com")
 new_url = url / "v1" / "users"
 print(new_url)  # https://api.example.com/v1/users
+
+# 9. Batch requests
+responses = batch_get(
+    ["https://api1.com", "https://api2.com", "https://api3.com"],
+    max_workers=3,
+    timeout=10
+)
+
+# 10. Download with progress
+filepath = download_file(
+    "https://example.com/file.zip",
+    progress=True
+)
+
+# 11. JavaScript rendering
+soup = javascript_pro(
+    "https://example.com",
+    scroll_to_bottom=True,
+    headless=True
+)
+print(soup.find("title").text)
+
+# 12. QR Code generation
+url_to_qrcode(URL("https://example.com"), "qrcode.png")
+
+# 13. Sitemap parsing
+urls = parse_sitemap("https://example.com/sitemap.xml")
+print(f"Found {len(urls)} URLs")
+
+# 14. Domain age
+age_info = get_domain_age(URL("https://example.com"))
+print(f"Domain age: {age_info['age_days']} days")
+
+# 15. Metadata extraction
+metadata = get_url_metadata("https://example.com")
+print(f"Title: {metadata['title']}")
+print(f"Description: {metadata['description']}")
 ```
+
+---
+
+## Summary
+
+CyberURL is a comprehensive Python library that provides:
+
+- **Complete URL handling** with parsing, manipulation, and validation
+- **Advanced HTTP requests** with automatic retries, rate limiting, and session management
+- **Cookie management** with validation, serialization, and file I/O
+- **Security scanning** with 14 security checks and risk scoring
+- **Rich error handling** with 12 exception types
+- **60+ helper functions** for common web tasks
+- **Selenium integration** for JavaScript rendering
+- **File download** with progress bars and batch support
+- **Caching** for performance optimization
+- **QR Code generation**
+- **Sitemap parsing**
+- **WHOIS domain information**
+- **URL comparison and analysis**
+
+The library is designed to be both powerful and easy to use, making it suitable for everything from simple URL parsing to complex web scraping and security analysis projects.
